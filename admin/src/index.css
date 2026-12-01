@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 55% 98%;
+    --foreground: 224 48% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 48% 11%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 245 90% 96%;
+    --secondary-foreground: 245 55% 42%;
+    --muted: 220 20% 96%;
+    --muted-foreground: 218 14% 46%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 28 70% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 18% 90%;
+    --input: 222 18% 88%;
+    --ring: 330 81% 60%;
+    --radius: 0.9rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      "PingFang SC", "Microsoft YaHei", sans-serif;
+    background-image: radial-gradient(60rem 40rem at 110% -10%, rgba(236, 72, 153, 0.1), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 110%, rgba(99, 102, 241, 0.12), transparent 55%),
+      radial-gradient(40rem 30rem at 50% 0%, rgba(251, 191, 36, 0.1), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .scroll-thin::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-muted-foreground/25;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}

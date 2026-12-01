@@ -1,0 +1,28 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+admin/dist/
+desktop/dist/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# runtime data / secrets
+server/.env
+server/data/*.db
+server/data/*.db-*
+*.log
+electron-out.log
+electron-err.log
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tsbuildinfo

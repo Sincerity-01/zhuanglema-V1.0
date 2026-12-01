@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   苹果官网风格设计系统
+   - 近白背景 / 纯白卡片 / 深黑文字 / 蓝色强调色
+   - 大量留白、粗体标题、细边框、轻微阴影
+   ============================================================ */
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 28 12% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 28 12% 12%;
+    --primary: 204 96% 52%;      /* Apple 蓝 #0071e3 附近 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 204 96% 44%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 28 10% 35%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 28 8% 52%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 28 12% 12%;
+    --border: 0 0% 82%;
+    --input: 0 0% 88%;
+    --ring: 204 96% 52%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+  }
+
+  /* 去掉原有的彩色放射渐变背景，改为统一浅灰 */
+  .app-bg {
+    background-color: hsl(var(--background));
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-black/20;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-black/30;
+  }
+
+  /* 页面切换淡入 */
+  .animate-fade-up {
+    animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ============================================================
+   组件
+   ============================================================ */
+@layer components {
+  /* 卡片：苹果风格白卡 + 细边框 + 轻微阴影 */
+  .apple-card {
+    @apply rounded-2xl border border-white/90 bg-white shadow-sm;
+  }
+  .apple-card-hover {
+    @apply transition-all duration-200 hover:border-primary/30 hover:shadow-md;
+  }
+
+  /* 主按钮：蓝色填充 */
+  .btn-apple {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-white
+           text-sm font-semibold px-5 py-2.5 transition-colors
+           hover:bg-primary-hover active:scale-[.98] focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  /* 次要按钮：浅灰填充 */
+  .btn-ghost-apple {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white text-foreground
+           border border-border text-sm font-semibold px-5 py-2.5 transition-colors
+           hover:bg-secondary active:scale-[.98] focus-visible:outline-none
+           focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+  /* 文字按钮 */
+  .btn-text-apple {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold
+           text-foreground/80 px-5 py-2.5 transition-colors hover:bg-secondary active:scale-[.98]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  /* 徽章 */
+  .badge-apple {
+    @apply inline-flex items-center gap-1 rounded-lg border border-transparent
+           bg-secondary text-secondary-foreground text-[11px] font-bold px-2.5 py-1
+           uppercase tracking-wider;
+  }
+  .badge-apple-outline {
+    @apply inline-flex items-center gap-1 rounded-lg border border-border
+           text-muted-foreground text-[11px] font-bold px-2.5 py-1 uppercase tracking-wider;
+  }
+
+  /* 标题层级 */
+  .h-hero {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground leading-tight;
+  }
+  .h-section {
+    @apply text-xl sm:text-2xl font-bold tracking-tight text-foreground;
+  }
+  .h-sub {
+    @apply text-lg font-semibold text-foreground;
+  }
+  .lead {
+    @apply text-base text-secondary-foreground leading-relaxed;
+  }
+
+  /* 分段 */
+  .section {
+    @apply mb-12;
+  }
+
+  /* 作者标记（固定在页面角落） */
+  .author-mark {
+    @apply fixed bottom-6 right-6 z-50 rounded-lg bg-white/90 border border-white/80
+           px-3 py-1.5 text-[11px] font-semibold text-foreground/60 shadow-sm
+           backdrop-blur select-none;
+  }
+
+  /* 分隔线 */
+  .divider {
+    @apply my-10 border-t border-white/60;
+  }
+}
+
+/* ============================================================
+   Markdown 正文（苹果风格）
+   ============================================================ */
+.md-body {
+  @apply text-[15px] leading-7 text-foreground/90;
+  word-break: break-word;
+}
+.md-body > *:first-child {
+  margin-top: 0;
+}
+.md-body h1 {
+  @apply mb-5 mt-0 text-3xl font-black tracking-tight text-foreground;
+}
+.md-body h2 {
+  @apply mb-4 mt-12 text-xl font-bold tracking-tight text-foreground border-b border-white/60 pb-1.5;
+}
+.md-body h3 {
+  @apply mb-2 mt-8 text-base font-semibold text-foreground;
+}
+.md-body p {
+  @apply my-3;
+}
+.md-body ul {
+  @apply my-3 list-disc space-y-1 pl-6 text-foreground/90;
+}
+.md-body ol {
+  @apply my-3 list-decimal space-y-1 pl-6 text-foreground/90;
+}
+.md-body li {
+  margin-bottom: 0.5rem;
+}
+.md-body a {
+  @apply font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary hover:text-primary-hover;
+}
+.md-body strong {
+  @apply font-bold text-foreground;
+}
+.md-body blockquote {
+  @apply my-4 rounded-xl border-l-4 border-primary bg-white/60 py-2 pl-4 pr-3 text-sm text-foreground/80;
+}
+.md-body blockquote p {
+  @apply my-1;
+}
+.md-body code:not(pre code) {
+  @apply rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[0.85em] text-primary;
+}
+.md-body hr {
+  @apply my-8 border-t border-white/60;
+}
+.md-body table {
+  @apply my-4 w-full border-collapse overflow-hidden rounded-xl text-sm;
+}
+.md-body th {
+  @apply border border-border bg-secondary px-3 py-2 text-left font-semibold text-secondary-foreground;
+}
+.md-body td {
+  @apply border border-border px-3 py-2 text-foreground/90;
+}
+.md-body pre {
+  @apply m-0 overflow-auto rounded-xl bg-secondary p-4 text-[13px] leading-relaxed;
+  color: #1d1d1f;
+  font-family: "SF Mono", "Menlo", "Monaco", ui-monospace, "Cascadia Code", "Consolas", monospace;
+}
+.md-body pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.hljs {
+  background: transparent !important;
+  color: #1d1d1f;
+}
+
+/* 终端行 */
+.terminal-line {
+  @apply whitespace-pre-wrap break-words font-mono text-[12.5px] leading-6 text-foreground/90;
+  font-family: "SF Mono", "Menlo", "Monaco", ui-monospace, "Cascadia Code", "Consolas", monospace;
+}
+
+/* 安装面板 */
+.install-panel {
+  @apply fixed inset-0 z-[60] flex items-end;
+}
+.install-panel-sheet {
+  @apply w-full max-w-lg rounded-3xl border border-white/80 bg-white shadow-xl p-6 mb-4;
+}
